@@ -1,0 +1,20 @@
+﻿{
+    "name":  "event-ticketing-task",
+    "version":  "1.0.0",
+    "description":  "Using the provided JSON database (`db.json`), build a backend REST API for an Event Ticketing System with full CRUD operations for all its tables, using routes and controllers. Simulate adding, updating and deleting records, test all endpoints in Postman, and submit a GitHub repository of your code.",
+    "main":  "index.js",
+    "scripts":  {
+                    "test":  "echo \"Error: no test specified\" \u0026\u0026 exit 1",
+                    "start":  "node index.js"
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "type":  "commonjs",
+    "dependencies":  {
+                         "cors":  "^2.8.6",
+                         "express":  "^5.3.0"
+                     }
+}

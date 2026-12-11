@@ -1,0 +1,17 @@
+{
+  "users": [
+    { "id": 1, "name": "Amina Example", "email": "amina@example.com" },
+    { "id": 2, "name": "Brian Example", "email": "brian@example.com" },
+    { "id": 3, "name": "Carol Example", "email": "carol@example.com" }
+  ],
+  "events": [
+    { "id": 1, "title": "Sample Tech Summit", "venue": "Sample Conference Hall", "date": "2027-02-20", "price": 1500, "capacity": 100 },
+    { "id": 2, "title": "Sample Music Night", "venue": "Sample Gardens", "date": "2027-03-05", "price": 1000, "capacity": 200 },
+    { "id": 3, "title": "Sample Startup Meetup", "venue": "Sample Hub", "date": "2027-03-18", "price": 500, "capacity": 50 }
+  ],
+  "tickets": [
+    { "id": 1, "userId": 1, "eventId": 1, "quantity": 2, "status": "booked" },
+    { "id": 2, "userId": 2, "eventId": 2, "quantity": 1, "status": "booked" },
+    { "id": 3, "userId": 3, "eventId": 1, "quantity": 1, "status": "cancelled" }
+  ]
+}
