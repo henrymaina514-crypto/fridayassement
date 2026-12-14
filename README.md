@@ -7,11 +7,17 @@ This project retains the original event-ticketing API and adds the Products, Cat
 Requires Node.js 18 or newer and a PostgreSQL database. In the project terminal:
 
 1. Run `npm install`.
-2. Create or choose a PostgreSQL database for this project. Run `psql -U YOUR_USER -d YOUR_DATABASE -f database/schema.sql` to create the catalog tables. Use your own user and database name; do not run it against an unrelated database.
-3. Copy `.env.example` to `.env` and replace its placeholders with your actual connection details. Alternatively, set `DATABASE_URL` in `.env` or the environment. `.env` is ignored by Git; do not commit credentials.
+2. Create or choose a PostgreSQL database for this project. Run `psql -U YOUR_USER -d YOUR_DATABASE -f database/schema.sql` to create the users and catalog tables. Use your own user and database name; do not run it against an unrelated database.
+3. Copy `.env.example` to `.env` and replace its placeholders with your actual connection details. Set `JWT_SECRET` to a random secret of at least 32 characters. You can generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Alternatively, set `DATABASE_URL` in `.env` or the environment. `.env` is ignored by Git; do not commit credentials or the signing secret.
 4. Run `npm start`. The server listens on port 3000 by default (`PORT` changes it).
 
-The catalog connects to PostgreSQL when a catalog endpoint is used. The existing `/api/users`, `/api/events` and `/api/tickets` endpoints continue to load `db.json` into memory; their changes are temporary and reset when the server restarts. Tickets require an existing `userId` and `eventId`, a positive integer `quantity`, and status `booked` or `cancelled`. Bookings cannot exceed event capacity.
+## Authentication
+
+Register with `POST /api/auth/register` and `{ "name": "Amina", "email": "amina@example.com", "password": "a-long-password" }`, or log in with `POST /api/auth/login` and `{ "email": "amina@example.com", "password": "a-long-password" }`. Both return a signed JWT that expires after one hour. Passwords are stored as salted hashes in PostgreSQL; the raw password is not stored.
+
+Send the returned token on API requests as `Authorization: Bearer YOUR_TOKEN`. All `/api` routes other than registration and login require a valid token. The `/api/users`, `/api/events` and `/api/tickets` endpoints continue to load their sample records from `db.json` into memory; changes to those sample records reset when the server restarts. The registered login accounts are stored in PostgreSQL. Tickets require an existing `userId` and `eventId`, a positive integer `quantity`, and status `booked` or `cancelled`. Bookings cannot exceed event capacity.
+
+The catalog connects to PostgreSQL when a catalog endpoint is used.
 
 ## Catalog endpoints
 
