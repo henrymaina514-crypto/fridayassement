@@ -57,15 +57,24 @@ test('catalog API CRUD, validation and existing routes', async (t) => {
     await pool.end();
   });
   const base = `http://127.0.0.1:${server.address().port}`;
-  async function request(method, url, body) {
+  let token = '';
+  async function request(method, url, body, auth = false) {
+    const headers = { 'content-type': 'application/json' };
+    if (auth && token) headers.authorization = `Bearer ${token}`;
     const response = await fetch(base + url, {
       method,
-      ...(body === undefined ? {} : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      ...(body === undefined ? {} : { headers, body: JSON.stringify(body) }),
+      ...(body === undefined && auth && token ? { headers } : {})
     });
-    return { status: response.status, body: await response.json() };
+    const result = { status: response.status, body: await response.json() };
+    return result;
   }
+  // Register and log in to obtain a bearer token for authenticated routes.
+  const regBody = { name: 'Test User', email: 'test@example.com', password: 'password123' };
+  const regResult = await request('POST', '/api/auth/register', regBody, false);
+  token = regResult.body.token;
   async function expect(method, url, status, body) {
-    const result = await request(method, url, body);
+    const result = await request(method, url, body, true);
     assert.equal(result.status, status, `${method} ${url}: ${JSON.stringify(result.body)}`);
     return result.body;
   }
