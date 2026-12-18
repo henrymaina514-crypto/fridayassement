@@ -1,9 +1,9 @@
-﻿const express = require('express');
-const controller = require('../controllers/eventsController');
+import express from 'express';
+import { getAll, getOne, create, update, remove } from '../controllers/eventsController.js';
 const router = express.Router();
-router.get('/', controller.getAll);
-router.get('/:id', controller.getOne);
-router.post('/', controller.create);
-router.put('/:id', controller.update);
-router.delete('/:id', controller.remove);
-module.exports = router;
+router.get('/', getAll);
+router.get('/:id', getOne);
+router.post('/', create);
+router.put('/:id', update);
+router.delete('/:id', remove);
+export default router;

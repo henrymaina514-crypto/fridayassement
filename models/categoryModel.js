@@ -1,2 +1,2 @@
-const createModel = require('./createModel');
-module.exports = createModel('categories', { name: 'name', description: 'description' });
+import createModel from './createModel.js';
+export default createModel('categories', { name: 'name', description: 'description' });

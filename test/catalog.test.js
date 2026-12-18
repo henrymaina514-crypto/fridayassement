@@ -1,18 +1,21 @@
-const { test } = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const { newDb } = require('pg-mem');
-const pool = require('../config/database');
-const app = require('../index');
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import pgMem from 'pg-mem';
+const { newDb } = pgMem;
+import pool from '../config/database.js';
+import app from '../index.js';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const schema = fs.readFileSync(path.join(__dirname, '../database/schema.sql'), 'utf8');
 
 test('catalog API CRUD, validation and existing routes', async (t) => {
   let client;
   let emulatedPool;
   if (process.env.TEST_DATABASE_URL) {
-    const { Client } = require('pg');
+    const { Client } = await import('pg');
     client = new Client({ connectionString: process.env.TEST_DATABASE_URL });
     await client.connect();
     await client.query('BEGIN');

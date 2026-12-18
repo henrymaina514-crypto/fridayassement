@@ -1,7 +1,7 @@
-const crypto = require('node:crypto');
-const { promisify } = require('node:util');
-const db = require('../config/database');
-const { signToken, TOKEN_TTL_SECONDS } = require('../services/tokenService');
+import crypto from 'node:crypto';
+import { promisify } from 'node:util';
+import db from '../config/database.js';
+import { signToken, TOKEN_TTL_SECONDS } from '../services/tokenService.js';
 
 const scrypt = promisify(crypto.scrypt);
 
@@ -43,7 +43,7 @@ function publicUser(user) {
   return { id: user.id, name: user.name, email: user.email };
 }
 
-exports.register = async (req, res) => {
+export const register = async (req, res) => {
   const values = validateCredentials(req.body, true);
   if (values.error) return res.status(400).json({ error: values.error });
   const passwordHash = await hashPassword(values.password);
@@ -55,7 +55,7 @@ exports.register = async (req, res) => {
   return res.status(201).json({ user, token: signToken(user), tokenType: 'Bearer', expiresIn: TOKEN_TTL_SECONDS });
 };
 
-exports.login = async (req, res) => {
+export const login = async (req, res) => {
   const values = validateCredentials(req.body);
   if (values.error) return res.status(400).json({ error: values.error });
   const { rows } = await db.query('SELECT id, name, email, password_hash FROM users WHERE email = $1', [values.email]);

@@ -1,11 +1,11 @@
-﻿const express = require('express');
-const cors = require('cors');
-const usersRouter = require('./routes/usersRoute');
-const eventsRouter = require('./routes/eventsRoute');
-const ticketsRouter = require('./routes/ticketsRoute');
-const catalogRouter = require('./routes/catalogRoutes');
-const authRouter = require('./routes/authRoute');
-const authenticate = require('./middleware/authenticate');
+import express from 'express';
+import cors from 'cors';
+import usersRouter from './routes/usersRoute.js';
+import eventsRouter from './routes/eventsRoute.js';
+import ticketsRouter from './routes/ticketsRoute.js';
+import catalogRouter from './routes/catalogRoutes.js';
+import authRouter from './routes/authRoute.js';
+import authenticate from './middleware/authenticate.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -31,5 +31,8 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ error: 'Internal server error' });
 });
 
-if (require.main === module) app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
-module.exports = app;
+if (import.meta.main) {
+  app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
+}
+
+export default app;

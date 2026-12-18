@@ -1,7 +1,7 @@
-const db = require('../config/database');
+import db from '../config/database.js';
 
 // Only fixed, application-defined table and column names are passed here.
-module.exports = (table, columns) => {
+export default (table, columns) => {
   const fields = Object.keys(columns);
   const dbColumns = Object.values(columns);
   const selection = ['id', ...fields.map(field => `${columns[field]} AS "${field}"`)].join(', ');

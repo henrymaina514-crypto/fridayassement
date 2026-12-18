@@ -1,9 +1,13 @@
-const express = require('express');
+import express from 'express';
+import categoryController from '../controllers/categoryController.js';
+import productController from '../controllers/productController.js';
+import reviewController from '../controllers/reviewController.js';
+
 const router = express.Router();
 for (const [path, controller] of [
-  ['/categories', require('../controllers/categoryController')],
-  ['/products', require('../controllers/productController')],
-  ['/reviews', require('../controllers/reviewController')]
+  ['/categories', categoryController],
+  ['/products', productController],
+  ['/reviews', reviewController]
 ]) {
   router.get(path, controller.getAll);
   router.get(`${path}/:id`, controller.getOne);
@@ -11,4 +15,5 @@ for (const [path, controller] of [
   router.put(`${path}/:id`, controller.update);
   router.delete(`${path}/:id`, controller.remove);
 }
-module.exports = router;
+
+export default router;

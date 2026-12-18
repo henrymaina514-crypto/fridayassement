@@ -1,6 +1,6 @@
-const model = require('../models/reviewModel');
-const { createService, text, positiveInteger, bodyObject, badRequest } = require('./createService');
-module.exports = createService(model, body => {
+import model from '../models/reviewModel.js';
+import { createService, text, positiveInteger, bodyObject, badRequest } from './createService.js';
+export default createService(model, body => {
   bodyObject(body);
   if (!Number.isInteger(body.rating) || body.rating < 1 || body.rating > 5) badRequest('rating must be an integer from 1 to 5');
   return {

@@ -1,4 +1,4 @@
-module.exports = (service, label) => ({
+export default (service, label) => ({
   async getAll(req, res) { res.json(await service.getAll()); },
   async getOne(req, res) {
     const item = await service.getOne(req.params.id);

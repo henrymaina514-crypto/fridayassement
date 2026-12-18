@@ -1,6 +1,6 @@
-const crypto = require('node:crypto');
+import crypto from 'node:crypto';
 
-const TOKEN_TTL_SECONDS = 60 * 60;
+export const TOKEN_TTL_SECONDS = 60 * 60;
 
 function getSecret() {
   const secret = process.env.JWT_SECRET;
@@ -12,7 +12,7 @@ function getSecret() {
   return secret;
 }
 
-function signToken(user) {
+export function signToken(user) {
   const now = Math.floor(Date.now() / 1000);
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
   const payload = Buffer.from(JSON.stringify({ sub: String(user.id), email: user.email, iat: now, exp: now + TOKEN_TTL_SECONDS })).toString('base64url');
@@ -21,7 +21,7 @@ function signToken(user) {
   return `${content}.${signature}`;
 }
 
-function verifyToken(token) {
+export function verifyToken(token) {
   const secret = getSecret();
   if (typeof token !== 'string') return null;
   const parts = token.split('.');
@@ -46,5 +46,3 @@ function verifyToken(token) {
   if (!Number.isFinite(payload.exp) || payload.exp <= now) return null;
   return { userId: Number(payload.sub), email: payload.email };
 }
-
-module.exports = { signToken, verifyToken, TOKEN_TTL_SECONDS };

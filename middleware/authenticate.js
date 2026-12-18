@@ -1,6 +1,6 @@
-const { verifyToken } = require('../services/tokenService');
+import { verifyToken } from '../services/tokenService.js';
 
-module.exports = (req, res, next) => {
+export default (req, res, next) => {
   const authorization = req.get('authorization') || '';
   const match = /^Bearer\s+(\S+)$/i.exec(authorization);
   if (!match) return res.status(401).json({ error: 'Bearer token required' });

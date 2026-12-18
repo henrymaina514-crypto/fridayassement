@@ -1,1 +1,4 @@
-module.exports = require('./createController')(require('../services/productService'), 'Product');
+import createController from './createController.js';
+import productService from '../services/productService.js';
+
+export default createController(productService, 'Product');
