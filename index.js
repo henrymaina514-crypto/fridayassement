@@ -32,7 +32,18 @@ app.use((err, req, res, next) => {
 });
 
 if (import.meta.main) {
-  app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
+  const server = app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`Port ${PORT} is already in use. Please stop the other process or change PORT in .env.`);
+    } else {
+      console.error(`Failed to start server: ${err.message}`);
+    }
+    process.exit(1);
+  });
 }
 
 export default app;
