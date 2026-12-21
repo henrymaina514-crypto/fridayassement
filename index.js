@@ -10,6 +10,8 @@ import authenticate from './middleware/authenticate.js';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+//test push
+
 app.use(cors());
 app.use(express.json());
 app.use('/api/auth', authRouter);
